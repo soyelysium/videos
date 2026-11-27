@@ -1,18 +1,16 @@
 # videos
 
-MP4 finales de los canales de Ely, para que Metricool los publique por enlace directo.
-Los videos NO van en el código del repo: van en **Releases** (hasta 2 GB por archivo, sin límite total).
+MP4 finales de los canales de Ely, para que Metricool los tome por enlace directo. Repo **público** a propósito (si fuera privado, Metricool no podría descargarlos).
 
-| Release (tag) | Contenido |
+| Carpeta | Contenido |
 |---|---|
-| `irh-es` | It Really Happened — español |
-| `irh-en` | It Really Happened — inglés |
-| `eliseo-rewind` | Eliseo Rewind |
+| `irh-es/` | It Really Happened — español |
+| `irh-en/` | It Really Happened — inglés |
+| `eliseo-rewind/` | Eliseo Rewind |
 
-Nombre del archivo: `NNN-titulo-ES.mp4` / `NNN-titulo-EN.mp4` (sin espacios: GitHub cambia los espacios por puntos).
-Enlace para Metricool: `https://github.com/soyelysium/videos/releases/download/<tag>/<archivo>`
-
-Subir (desde cualquier chat, el proxy pone la autenticación):
-```
-GH_TOKEN= gh release upload irh-en "005-the-key-in-his-pocket-EN.mp4" -R soyelysium/videos
-```
+- Nombre: `NNN-titulo-ES.mp4` / `NNN-titulo-EN.mp4` (minúsculas, guiones, sin espacios ni tildes), en la carpeta de su canal e idioma.
+- **Máximo 100 MB por archivo** (límite de GitHub). Si pesa más, recomprimir en H.264 (`ffmpeg -c:v libx264 -preset slow -crf 20 -c:a aac -b:a 192k -movflags +faststart`) hasta que baje de 95 MB.
+- Enlace para Metricool: `https://github.com/soyelysium/videos/raw/main/<carpeta>/<archivo>`
+- Releases NO: las sesiones de Claude no pueden crear releases (403).
+- Subir: `git pull`, copiar el MP4 a su carpeta, `git add`, `git commit`, `git push` (nunca `--force`).
+- Limpieza: cuando un video ya salió en todas las redes, se puede borrar (`git rm`); Metricool guarda su propia copia al programar.
